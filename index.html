@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>个人主页</title>
+</head>
+<body>
+    <!-- 头部区域 header结构标签 -->
+    <header>
+        <h1>张逸之</h1>
+        <img src="avatar.jpg" alt="头像" width="100">
+        <p>数据科学·创意技术</p>
+    </header>
+
+    <main>
+        <!-- 爱好部分 -->
+        <section>
+            <h2>我的爱好</h2>
+            <ol>
+                <!-- draggable="false" 禁止拖拽，防止拖拽复制 -->
+                <li draggable="false">算法 & 数据结构
+                    <!-- progress进度条，value当前值，max最大值 -->
+                    <progress value="85" max="100"></progress> 85分
+                </li>
+                <li draggable="false">独立游戏开发
+                    <progress value="70" max="100"></progress> 70分
+                </li>
+                <li draggable="false">自然语言处理
+                    <progress value="90" max="100"></progress> 90分
+                </li>
+                <li draggable="false">摄影与构图
+                    <progress value="60" max="100"></progress> 60分
+                </li>
+            </ol>
+        </section>
+
+        <!-- 论文下载 -->
+        <section>
+            <h2>论文·下载</h2>
+            <a href="paper.pdf" download="基于深度学习的时序预测优化.pdf">
+                基于深度学习的时序预测优化 【下载PDF】
+            </a>
+        </section>
+
+        <!-- 密码解锁隐藏内容 hidden默认隐藏 -->
+        <section>
+            <h3>私密内容（需要密码查看）</h3>
+            <input type="password" id="pwd" placeholder="请输入密码">
+            <button onclick="checkPwd()">解锁查看</button>
+            <!-- hidden属性：页面加载时看不见 -->
+            <div id="secret" hidden>
+                <p>基于深度学习的人工智能预测算法研究与应用
+随着人工智能技术快速发展，深度学习算法已成为智能数据分析、趋势预测与智能决策的核心技术。传统预测方法存在人工特征依赖强、拟合能力弱、泛化性差、面对复杂数据精度低等问题。本文以初学者视角，系统研究人工智能基础预测算法，阐述深度学习模型的基本原理、训练流程与优化方法，通过对比传统机器学习算法与深度神经网络的差异，分析深度学习算法的优势与适用场景。结合通用时序预测任务完成模型验证，实验结果表明，基于深度学习的AI算法能够自动挖掘数据潜在特征，预测精度更高、适应性更强，可广泛应用于生活预测、工业监测、数据分析等场景。本文可为人工智能初学者理解算法原理、开展基础智能建模提供参考。
+关键词：人工智能；深度学习；预测算法；神经网络；数据建模
+</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // JS：判断密码，密码正确就去掉hidden，显示内容
+        function checkPwd(){
+            let inputPwd = document.getElementById("pwd").value;
+            let secretBox = document.getElementById("secret");
+            // 这里密码设置为123456，可自行修改
+            if(inputPwd === "123456"){
+                secretBox.hidden = false; // 取消隐藏，显示
+                alert("密码正确，已解锁！");
+            }else{
+                alert("密码错误！");
+            }
+        }
+    </script>
+</body>
+</html>
